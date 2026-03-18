@@ -1,0 +1,20 @@
+{
+  "name": "ridesync-monorepo",
+  "version": "1.0.0",
+  "description": "Root package to run all microservices concurrently",
+  "scripts": {
+    "start": "concurrently \"npm run start:client\" \"npm run start:api\" \"npm run start:auth\" \"npm run start:user\" \"npm run start:driver\" \"npm run start:ride\" \"npm run start:location\" \"npm run start:payment\" \"npm run start:notification\"",
+    "start:client": "cd client && npm run dev",
+    "start:api": "cd api-gateway && node index.js",
+    "start:auth": "cd auth-service && node index.js",
+    "start:user": "cd user-service && node index.js",
+    "start:driver": "cd driver-service && node index.js",
+    "start:ride": "cd ride-service && node index.js",
+    "start:location": "cd location-service && node index.js",
+    "start:payment": "cd payment-service && node index.js",
+    "start:notification": "cd notification-service && node index.js"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
